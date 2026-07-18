@@ -1,0 +1,5 @@
+endpoint = "fishbake:9000"
+key_id = "qz5mjYcOvTgRIw6aJKgm"
+secret = "uIDVBTY5eux1xgmiWqnLU6LfnjI1wYgCyrJuYggl"
+url_style = "path"
+use_ssl = false

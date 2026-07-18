@@ -1,0 +1,5 @@
+endpoint = "fishbake:9000"
+key_id = "YOUR_KEY_ID"
+secret = "YOUR_SECRET"
+url_style = "path"
+use_ssl = false

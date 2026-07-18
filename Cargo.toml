@@ -1,0 +1,25 @@
+[package]
+name = "polarsquery"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+object_store = { version = "0.11", features = ["aws"] }
+parquet = { version = "53", features = ["async", "object_store"] }
+arrow = "53"
+ratatui = "0.28"
+crossterm = "0.28"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+futures = "0.3"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+sha2 = "0.10"
+hmac = "0.12"
+quick-xml = { version = "0.36", features = ["serialize"] }
+serde_json = "1"
