@@ -89,24 +89,35 @@ async fn main() -> Result<()> {
 
     let tick_rate = Duration::from_millis(100);
 
+    let result = run_loop(&mut terminal, &state, tick_rate).await;
+
+    let _ = disable_raw_mode();
+    let _ = execute!(terminal.backend_mut(), LeaveAlternateScreen);
+    let _ = terminal.show_cursor();
+
+    result
+}
+
+async fn run_loop(
+    terminal: &mut Terminal<CrosstermBackend<std::io::Stdout>>,
+    state: &Arc<RwLock<AppState>>,
+    tick_rate: Duration,
+) -> Result<()> {
     loop {
         let display = {
             let s = state.read().await;
             DisplayData::from_state(&s)
         };
 
-        terminal.draw(|f| app::render(f, &display))?;
+        if terminal.draw(|f| app::render(f, &display)).is_err() {
+            break;
+        }
 
-        if event::poll(tick_rate)?
-            && matches!(event::read()?, Event::Key(ev) if ev.code == KeyCode::Char('q'))
+        if event::poll(tick_rate).unwrap_or(false)
+            && matches!(event::read(), Ok(Event::Key(ev)) if ev.code == KeyCode::Char('q'))
         {
             break;
         }
     }
-
-    disable_raw_mode()?;
-    execute!(terminal.backend_mut(), LeaveAlternateScreen)?;
-    terminal.show_cursor()?;
-
     Ok(())
 }
